@@ -34,12 +34,19 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.List
+import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.SortByAlpha
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -48,6 +55,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
@@ -120,6 +128,7 @@ import com.junkfood.seal.util.DownloadUtil
 import com.junkfood.seal.util.FileUtil
 import com.junkfood.seal.util.getErrorReport
 import com.junkfood.seal.util.makeToast
+import com.junkfood.seal.util.matchUrlFromClipboard
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -212,6 +221,42 @@ fun DownloadPageV2(
         downloadCallback = {
             view.slightHapticFeedback()
             dialogViewModel.postAction(Action.ShowSheet())
+        },
+        onQuickPaste = {
+            view.slightHapticFeedback()
+            val url = matchUrlFromClipboard(clipboardManager.getText()?.text.orEmpty())
+            if (url.isNotEmpty()) {
+                dialogViewModel.postAction(Action.ShowSheet(listOf(url)))
+            } else {
+                context.makeToast(R.string.paste_fail_msg)
+            }
+        },
+        onClearFinished = {
+            view.slightHapticFeedback()
+            val targets =
+                downloader.getTaskStateMap().toList().filter {
+                    it.second.downloadState is Completed
+                }
+            targets.forEach { (task, _) -> downloader.remove(task) }
+            context.makeToast(context.getString(R.string.queue_cleared, targets.size))
+        },
+        onClearCanceled = {
+            view.slightHapticFeedback()
+            val targets =
+                downloader.getTaskStateMap().toList().filter {
+                    it.second.downloadState is Error || it.second.downloadState is Canceled
+                }
+            targets.forEach { (task, _) -> downloader.remove(task) }
+            context.makeToast(context.getString(R.string.queue_cleared, targets.size))
+        },
+        onRetryFailed = {
+            view.slightHapticFeedback()
+            val targets =
+                downloader.getTaskStateMap().toList().filter {
+                    it.second.downloadState is Error || it.second.downloadState is Canceled
+                }
+            targets.forEach { (task, _) -> downloader.restart(task) }
+            context.makeToast(context.getString(R.string.queue_retried, targets.size))
         },
         onMenuOpen = onMenuOpen,
     ) { task, action ->
@@ -318,10 +363,16 @@ fun DownloadPageImplV2(
     modifier: Modifier = Modifier,
     taskDownloadStateMap: SnapshotStateMap<Task, Task.State>,
     downloadCallback: () -> Unit = {},
+    onQuickPaste: () -> Unit = {},
+    onClearFinished: () -> Unit = {},
+    onClearCanceled: () -> Unit = {},
+    onRetryFailed: () -> Unit = {},
     onMenuOpen: (() -> Unit) = {},
     onActionPost: (Task, UiAction) -> Unit,
 ) {
     var activeFilter by remember { mutableStateOf(Filter.All) }
+    var sortByTitle by rememberSaveable { mutableStateOf(false) }
+    var showOverflowMenu by remember { mutableStateOf(false) }
     val filteredMap by
         remember(activeFilter) {
             derivedStateOf { taskDownloadStateMap.filter { activeFilter.predict(it.toPair()) } }
@@ -344,7 +395,7 @@ fun DownloadPageImplV2(
 
     LaunchedEffect(selectedTask, taskDownloadStateMap.size) {
         if (!taskDownloadStateMap.contains(selectedTask)) {
-            selectedTask == null
+            selectedTask = null
         }
     }
 
@@ -440,21 +491,91 @@ fun DownloadPageImplV2(
                                 filteredMap.count {
                                     !it.value.viewState.videoFormats.isNullOrEmpty()
                                 }
-                            SubHeader(
-                                modifier = Modifier,
-                                videoCount = videoCount,
-                                audioCount = filteredMap.size - videoCount,
-                                isGridView = isGridView,
-                                onToggleView = { isGridView = !isGridView },
-                                onShowMenu = { context.makeToast("Not implemented yet!") },
-                            )
+                            Box {
+                                SubHeader(
+                                    modifier = Modifier,
+                                    videoCount = videoCount,
+                                    audioCount = filteredMap.size - videoCount,
+                                    isGridView = isGridView,
+                                    onToggleView = { isGridView = !isGridView },
+                                    onShowMenu = { showOverflowMenu = true },
+                                    overflowMenu = {
+                                        DropdownMenu(
+                                            expanded = showOverflowMenu,
+                                            onDismissRequest = { showOverflowMenu = false },
+                                        ) {
+                                            DropdownMenuItem(
+                                                text = {
+                                                    Text(
+                                                        stringResource(
+                                                            if (sortByTitle) R.string.sort_by_status
+                                                            else R.string.sort_by_title
+                                                        )
+                                                    )
+                                                },
+                                                leadingIcon = {
+                                                    Icon(Icons.Outlined.SortByAlpha, null)
+                                                },
+                                                onClick = {
+                                                    sortByTitle = !sortByTitle
+                                                    showOverflowMenu = false
+                                                },
+                                            )
+                                            DropdownMenuItem(
+                                                text = {
+                                                    Text(stringResource(R.string.retry_failed))
+                                                },
+                                                leadingIcon = {
+                                                    Icon(Icons.Outlined.Refresh, null)
+                                                },
+                                                onClick = {
+                                                    onRetryFailed()
+                                                    showOverflowMenu = false
+                                                },
+                                            )
+                                            DropdownMenuItem(
+                                                text = {
+                                                    Text(stringResource(R.string.clear_finished))
+                                                },
+                                                leadingIcon = {
+                                                    Icon(Icons.Outlined.DeleteSweep, null)
+                                                },
+                                                onClick = {
+                                                    onClearFinished()
+                                                    showOverflowMenu = false
+                                                },
+                                            )
+                                            DropdownMenuItem(
+                                                text = {
+                                                    Text(stringResource(R.string.clear_canceled))
+                                                },
+                                                leadingIcon = {
+                                                    Icon(Icons.Outlined.DeleteSweep, null)
+                                                },
+                                                onClick = {
+                                                    onClearCanceled()
+                                                    showOverflowMenu = false
+                                                },
+                                            )
+                                        }
+                                    },
+                                )
+                            }
                         }
                     }
 
+                    val sortedEntries =
+                        if (sortByTitle) {
+                            filteredMap.toList().sortedBy { (_, state) ->
+                                state.viewState.title.lowercase()
+                            }
+                        } else {
+                            filteredMap.toList().sortedBy { (_, state) -> state.downloadState }
+                        }
+
                     if (isGridView) {
                         items(
-                            items =
-                                filteredMap.toList().sortedBy { (_, state) -> state.downloadState },
+                            items = sortedEntries,
                             key = { (task, _) -> task.id },
                         ) { (task, state) ->
                             with(state.viewState) {
@@ -481,8 +602,7 @@ fun DownloadPageImplV2(
                         }
                     } else {
                         items(
-                            items =
-                                filteredMap.toList().sortedBy { (_, state) -> state.downloadState },
+                            items = sortedEntries,
                             key = { (task, _) -> task.id },
                             span = { GridItemSpan(maxLineSpan) },
                         ) { (task, state) ->
@@ -506,7 +626,8 @@ fun DownloadPageImplV2(
             Box(modifier = Modifier.fillMaxSize()) {
                 DownloadQueuePlaceholder(
                     modifier =
-                        Modifier.fillMaxHeight(0.4f).widthIn(max = 360.dp).align(Alignment.Center)
+                        Modifier.fillMaxHeight(0.48f).widthIn(max = 360.dp).align(Alignment.Center),
+                    onQuickPaste = onQuickPaste,
                 )
             }
         }
@@ -612,7 +733,10 @@ fun FABs(modifier: Modifier = Modifier, downloadCallback: () -> Unit = {}) {
 
 @Composable
 @Preview
-private fun DownloadQueuePlaceholder(modifier: Modifier = Modifier) {
+private fun DownloadQueuePlaceholder(
+    modifier: Modifier = Modifier,
+    onQuickPaste: () -> Unit = {},
+) {
     BoxWithConstraints(modifier = modifier) {
         ConstraintLayout {
             val (image, text) = createRefs()
@@ -625,7 +749,7 @@ private fun DownloadQueuePlaceholder(modifier: Modifier = Modifier) {
                     painter = rememberVectorPainter(image = DynamicColorImageVectors.download()),
                     contentDescription = null,
                     modifier =
-                        Modifier.fillMaxHeight(0.5f).widthIn(max = 240.dp).constrainAs(image) {
+                        Modifier.fillMaxHeight(0.45f).widthIn(max = 240.dp).constrainAs(image) {
                             top.linkTo(parent.top)
                             bottom.linkTo(parent.bottom)
                             start.linkTo(parent.start)
@@ -636,7 +760,7 @@ private fun DownloadQueuePlaceholder(modifier: Modifier = Modifier) {
                 Spacer(Modifier.height(72.dp).constrainAs(image) { top.linkTo(parent.top) })
             }
             Column(
-                modifier = Modifier.constrainAs(text) { top.linkTo(image.bottom, margin = 36.dp) },
+                modifier = Modifier.constrainAs(text) { top.linkTo(image.bottom, margin = 28.dp) },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
@@ -652,6 +776,16 @@ private fun DownloadQueuePlaceholder(modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
+                Spacer(Modifier.height(16.dp))
+                FilledTonalButton(onClick = onQuickPaste) {
+                    Icon(
+                        imageVector = Icons.Outlined.ContentPaste,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.quick_paste_url))
+                }
             }
         }
     }
@@ -669,21 +803,22 @@ fun SubHeader(
     isGridView: Boolean = true,
     onToggleView: () -> Unit,
     onShowMenu: () -> Unit,
+    overflowMenu: @Composable () -> Unit = {},
 ) {
     val text = buildString {
         if (videoCount > 0) {
-            append(pluralStringResource(R.plurals.video_count, videoCount).format(videoCount))
+            append(pluralStringResource(R.plurals.video_count, videoCount, videoCount))
             if (audioCount > 0) {
                 append(", ")
             }
         }
         if (audioCount > 0) {
-            append(pluralStringResource(R.plurals.audio_count, audioCount).format(audioCount))
+            append(pluralStringResource(R.plurals.audio_count, audioCount, audioCount))
         }
     }
 
     Row(
-        modifier = modifier.padding(top = 12.dp, bottom = 12.dp),
+        modifier = modifier.padding(top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
@@ -698,29 +833,32 @@ fun SubHeader(
 
         FilledIconButton(
             onClick = onToggleView,
-            modifier = Modifier.clearAndSetSemantics {}.size(32.dp),
+            modifier = Modifier.minimumInteractiveComponentSize().size(36.dp),
             colors = IconButtonDefaults.filledIconButtonColors(containerColor = containerColor),
         ) {
             Icon(
                 imageVector =
                     if (isGridView) Icons.AutoMirrored.Outlined.List else Icons.Outlined.GridView,
                 contentDescription = null,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(18.dp),
             )
         }
 
         Spacer(Modifier.width(4.dp))
 
-        FilledIconButton(
-            onClick = onShowMenu,
-            modifier = Modifier.clearAndSetSemantics {}.size(32.dp),
-            colors = IconButtonDefaults.filledIconButtonColors(containerColor = containerColor),
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.MoreVert,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
+        Box {
+            FilledIconButton(
+                onClick = onShowMenu,
+                modifier = Modifier.minimumInteractiveComponentSize().size(36.dp),
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = containerColor),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.MoreVert,
+                    contentDescription = stringResource(R.string.show_more_actions),
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            overflowMenu()
         }
     }
 }

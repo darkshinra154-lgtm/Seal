@@ -1,13 +1,17 @@
 package com.junkfood.seal.util
 
+import android.content.res.Resources
+import android.text.TextUtils
+import android.view.View
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import com.junkfood.seal.R
 import java.util.Locale
 
-// Do not modify
+// Do not modify existing integer IDs for backward compatibility with older MMKV preferences.
 private const val SIMPLIFIED_CHINESE = 1
 private const val ENGLISH = 2
 private const val CZECH = 3
@@ -55,64 +59,232 @@ private const val KHMER = 44
 private const val KANNADA = 45
 private const val GREEK = 46
 private const val MONGOLIAN = 47
+private const val ARABIC_SAUDI = 48
+private const val KURDISH_SORANI = 49
+private const val GALICIAN = 50
+private const val KABYLE = 51
+private const val KURDISH_KURMANJI = 52
+private const val LITHUANIAN = 53
+private const val LATVIAN = 54
+private const val MARATHI = 55
+private const val ODIA = 56
+private const val ROMANIAN = 57
+private const val SLOVAK = 58
+private const val SLOVENIAN = 59
+private const val URDU = 60
+private const val UZBEK = 61
+private const val YIDDISH = 62
 
-val LocaleLanguageCodeMap =
-    mapOf(
-        Locale("ar") to ARABIC,
-        Locale("az") to AZERBAIJANI,
-        Locale("eu") to BASQUE,
-        Locale("be") to BELARUSIAN,
-        Locale("bn") to BENGALI,
-        Locale("ca") to CATALAN,
+/**
+ * Every built-in translated resource locale shipped inside `app/src/main/res/values-*`.
+ */
+val LocaleLanguageCodeMap: Map<Locale, Int> =
+    linkedMapOf(
+        Locale.forLanguageTag("ar") to ARABIC,
+        Locale.forLanguageTag("ar-SA") to ARABIC_SAUDI,
+        Locale.forLanguageTag("az") to AZERBAIJANI,
+        Locale.forLanguageTag("eu") to BASQUE,
+        Locale.forLanguageTag("be") to BELARUSIAN,
+        Locale.forLanguageTag("bn") to BENGALI,
+        Locale.forLanguageTag("ca") to CATALAN,
         Locale.forLanguageTag("zh-Hans") to SIMPLIFIED_CHINESE,
         Locale.forLanguageTag("zh-Hant") to TRADITIONAL_CHINESE,
-        Locale("hr") to CROATIAN,
-        Locale("cs") to CZECH,
-        Locale("da") to DANISH,
-        Locale("nl") to DUTCH,
-        Locale("en", "US") to ENGLISH,
-        Locale("fil") to FILIPINO,
-        Locale("fr") to FRENCH,
-        Locale("de") to GERMAN,
-        Locale("el") to GREEK,
-        Locale("he") to HEBREW,
-        Locale("hi") to HINDI,
-        Locale("hu") to HUNGARIAN,
-        Locale("in") to INDONESIAN,
-        Locale("it") to ITALIAN,
-        Locale("ja") to JAPANESE,
-        Locale("kn") to KANNADA,
-        Locale("km") to KHMER,
-        Locale("ko") to KOREAN,
-        Locale("ms") to MALAY,
-        Locale("ml") to MALAYALAM,
-        Locale("mn") to MONGOLIAN,
-        Locale("nb") to NORWEGIAN_BOKMAL,
-        Locale("nn") to NORWEGIAN_NYNORSK,
-        Locale("fa") to PERSIAN,
-        Locale("pl") to POLISH,
-        Locale("pt") to PORTUGUESE,
-        Locale("pt", "PT") to PORTUGUESE_PORTUGAL,
-        Locale("pt", "BR") to PORTUGUESE_BRAZIL,
-        Locale("pa") to PUNJABI,
-        Locale("ru") to RUSSIAN,
-        Locale("sr") to SERBIAN,
-        Locale("si") to SINHALA,
-        Locale("es") to SPANISH,
-        Locale("sv") to SWEDISH,
-        Locale("ta") to TAMIL,
-        Locale("th") to THAI,
-        Locale("tr") to TURKISH,
-        Locale("uk") to UKRAINIAN,
-        Locale("vi") to VIETNAMESE,
+        Locale.forLanguageTag("hr") to CROATIAN,
+        Locale.forLanguageTag("cs") to CZECH,
+        Locale.forLanguageTag("da") to DANISH,
+        Locale.forLanguageTag("nl") to DUTCH,
+        Locale.forLanguageTag("en-US") to ENGLISH,
+        Locale.forLanguageTag("fil") to FILIPINO,
+        Locale.forLanguageTag("fr") to FRENCH,
+        Locale.forLanguageTag("gl") to GALICIAN,
+        Locale.forLanguageTag("de") to GERMAN,
+        Locale.forLanguageTag("el") to GREEK,
+        Locale.forLanguageTag("he") to HEBREW,
+        Locale.forLanguageTag("hi") to HINDI,
+        Locale.forLanguageTag("hu") to HUNGARIAN,
+        Locale.forLanguageTag("id") to INDONESIAN,
+        Locale.forLanguageTag("it") to ITALIAN,
+        Locale.forLanguageTag("ja") to JAPANESE,
+        Locale.forLanguageTag("kab") to KABYLE,
+        Locale.forLanguageTag("kn") to KANNADA,
+        Locale.forLanguageTag("km") to KHMER,
+        Locale.forLanguageTag("ko") to KOREAN,
+        Locale.forLanguageTag("kmr") to KURDISH_KURMANJI,
+        Locale.forLanguageTag("ckb") to KURDISH_SORANI,
+        Locale.forLanguageTag("lv") to LATVIAN,
+        Locale.forLanguageTag("lt") to LITHUANIAN,
+        Locale.forLanguageTag("ms") to MALAY,
+        Locale.forLanguageTag("ml") to MALAYALAM,
+        Locale.forLanguageTag("mr") to MARATHI,
+        Locale.forLanguageTag("mn") to MONGOLIAN,
+        Locale.forLanguageTag("nb") to NORWEGIAN_BOKMAL,
+        Locale.forLanguageTag("nn") to NORWEGIAN_NYNORSK,
+        Locale.forLanguageTag("or") to ODIA,
+        Locale.forLanguageTag("fa") to PERSIAN,
+        Locale.forLanguageTag("pl") to POLISH,
+        Locale.forLanguageTag("pt") to PORTUGUESE,
+        Locale.forLanguageTag("pt-PT") to PORTUGUESE_PORTUGAL,
+        Locale.forLanguageTag("pt-BR") to PORTUGUESE_BRAZIL,
+        Locale.forLanguageTag("pa") to PUNJABI,
+        Locale.forLanguageTag("ro") to ROMANIAN,
+        Locale.forLanguageTag("ru") to RUSSIAN,
+        Locale.forLanguageTag("sr") to SERBIAN,
+        Locale.forLanguageTag("si") to SINHALA,
+        Locale.forLanguageTag("sk") to SLOVAK,
+        Locale.forLanguageTag("sl") to SLOVENIAN,
+        Locale.forLanguageTag("es") to SPANISH,
+        Locale.forLanguageTag("sv") to SWEDISH,
+        Locale.forLanguageTag("ta") to TAMIL,
+        Locale.forLanguageTag("th") to THAI,
+        Locale.forLanguageTag("tr") to TURKISH,
+        Locale.forLanguageTag("uk") to UKRAINIAN,
+        Locale.forLanguageTag("ur") to URDU,
+        Locale.forLanguageTag("uz") to UZBEK,
+        Locale.forLanguageTag("vi") to VIETNAMESE,
+        Locale.forLanguageTag("yi") to YIDDISH,
     )
+
+val builtInTranslationLocales: List<Locale> =
+    LocaleLanguageCodeMap.keys.sortedBy { it.getDisplayName(it).lowercase(Locale.ROOT) }
+
+private val rtlLanguageCodes =
+    setOf("ar", "ckb", "dv", "fa", "he", "iw", "ku", "ps", "sd", "ug", "ur", "yi", "ji")
+
+/**
+ * All unique world languages available on the device ICU/JVM locale registry,
+ * sorted alphabetically by their native display name.
+ */
+val allWorldLocales: List<Locale> by lazy {
+    val seenTags = mutableSetOf<String>()
+    Locale.getAvailableLocales()
+        .asSequence()
+        .filter { it.language.isNotBlank() && it.language.length in 2..3 }
+        .filter { !it.language.all(Char::isDigit) }
+        .map { locale ->
+            // Prefer language + script when distinct, otherwise keep clean language-only or language-country
+            when {
+                locale.script.isNotBlank() ->
+                    Locale.forLanguageTag("${locale.language}-${locale.script}")
+                locale.country.isNotBlank() && locale.language in setOf("zh", "pt", "en", "es", "ar") ->
+                    Locale.forLanguageTag("${locale.language}-${locale.country}")
+                else -> Locale.forLanguageTag(locale.language)
+            }
+        }
+        .filter { candidate ->
+            val tag = candidate.toLanguageTag()
+            tag.isNotBlank() && tag != "und" && seenTags.add(tag.lowercase(Locale.ROOT))
+        }
+        .sortedBy { it.getDisplayName(it).lowercase(Locale.ROOT) }
+        .toList()
+}
+
+private val builtInNormalizedKeys: Set<String> by lazy {
+    LocaleLanguageCodeMap.keys.map { it.toLanguageTag().lowercase(Locale.ROOT) }.toSet()
+}
+
+fun Locale.isBuiltInTranslation(): Boolean =
+    builtInNormalizedKeys.contains(toLanguageTag().lowercase(Locale.ROOT))
+
+fun Locale.isRtlLocale(): Boolean {
+    if (language.lowercase(Locale.ROOT) in rtlLanguageCodes) return true
+    return TextUtils.getLayoutDirectionFromLocale(this) == View.LAYOUT_DIRECTION_RTL
+}
+
+fun getSystemDeviceLocales(): List<Locale> {
+    val systemLocales = ConfigurationCompat.getLocales(Resources.getSystem().configuration)
+    return buildList {
+        for (index in 0 until systemLocales.size()) {
+            systemLocales[index]?.let(::add)
+        }
+    }
+}
+
+fun getSystemDeviceLocale(): Locale = getSystemDeviceLocales().firstOrNull() ?: Locale.getDefault()
+
+fun getPinnedAppLocale(): Locale? {
+    val appLocales = AppCompatDelegate.getApplicationLocales()
+    if (!appLocales.isEmpty) {
+        return appLocales[0]
+    }
+    return PreferenceUtil.getLocaleFromPreference()
+}
+
+fun isFollowingSystemLanguage(): Boolean = AppCompatDelegate.getApplicationLocales().isEmpty
+
+fun findBestMatchingBuiltInLocale(desiredLocales: List<Locale>): List<Locale> {
+    val result = linkedSetOf<Locale>()
+    val builtIn = LocaleLanguageCodeMap.keys
+    desiredLocales.forEach { desired ->
+        val exact =
+            builtIn.firstOrNull {
+                it.toLanguageTag().equals(desired.toLanguageTag(), ignoreCase = true)
+            }
+        val scriptMatch =
+            builtIn.firstOrNull { LocaleListCompat.matchesLanguageAndScript(desired, it) }
+        val langMatch =
+            builtIn.firstOrNull {
+                normalizeLegacyLanguageCode(it.language) ==
+                    normalizeLegacyLanguageCode(desired.language)
+            }
+        listOfNotNull(exact, scriptMatch, langMatch).forEach { result.add(it) }
+    }
+    return result.toList()
+}
+
+fun Locale.matchesSameLanguage(other: Locale?): Boolean {
+    if (other == null) return false
+    val thisTag = toLanguageTag()
+    val otherTag = other.toLanguageTag()
+    if (thisTag.equals(otherTag, ignoreCase = true)) return true
+    return false
+}
+
+private fun normalizeLegacyLanguageCode(code: String): String =
+    when (code.lowercase(Locale.ROOT)) {
+        "in" -> "id"
+        "iw" -> "he"
+        "ji" -> "yi"
+        else -> code.lowercase(Locale.ROOT)
+    }
+
+fun Locale.toNativeDisplayName(): String =
+    getDisplayName(this).replaceFirstChar {
+        if (it.isLowerCase()) it.titlecase(this) else it.toString()
+    }
+
+fun Locale.toLocalizedSubtitle(displayLocale: Locale = Locale.getDefault()): String {
+    val localized = getDisplayName(displayLocale)
+    val tag = toLanguageTag()
+    return if (localized.equals(toNativeDisplayName(), ignoreCase = true)) {
+        tag
+    } else {
+        "$localized • $tag"
+    }
+}
 
 @Composable
 fun Locale?.toDisplayName(): String =
-    this?.getDisplayName(this) ?: stringResource(id = R.string.follow_system)
+    this?.toNativeDisplayName() ?: stringResource(id = R.string.follow_system)
+
+@Composable
+fun formatActiveLanguageLabel(): String {
+    val pinned = getPinnedAppLocale()
+    return if (isFollowingSystemLanguage() || pinned == null) {
+        stringResource(
+            id = R.string.follow_system_with_locale,
+            getSystemDeviceLocale().toNativeDisplayName(),
+        )
+    } else {
+        pinned.toNativeDisplayName()
+    }
+}
 
 fun setLanguage(locale: Locale?) {
     val localeList =
-        locale?.let { LocaleListCompat.create(it) } ?: LocaleListCompat.getEmptyLocaleList()
+        if (locale == null) {
+            LocaleListCompat.getEmptyLocaleList()
+        } else {
+            LocaleListCompat.create(locale)
+        }
     AppCompatDelegate.setApplicationLocales(localeList)
 }

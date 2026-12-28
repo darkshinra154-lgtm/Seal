@@ -29,7 +29,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         if (Build.VERSION.SDK_INT < 33) {
-            runBlocking { setLanguage(PreferenceUtil.getLocaleFromPreference()) }
+            runBlocking {
+                val savedLocale = PreferenceUtil.getLocaleFromPreference()
+                if (savedLocale != null) {
+                    setLanguage(savedLocale)
+                }
+            }
         }
         enableEdgeToEdge()
 

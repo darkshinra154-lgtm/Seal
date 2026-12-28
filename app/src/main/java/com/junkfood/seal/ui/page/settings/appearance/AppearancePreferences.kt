@@ -71,8 +71,8 @@ import com.junkfood.seal.util.DarkThemePreference.Companion.ON
 import com.junkfood.seal.util.PreferenceUtil
 import com.junkfood.seal.util.STYLE_MONOCHROME
 import com.junkfood.seal.util.STYLE_TONAL_SPOT
+import com.junkfood.seal.util.formatActiveLanguageLabel
 import com.junkfood.seal.util.paletteStyles
-import com.junkfood.seal.util.toDisplayName
 import com.kyant.monet.LocalTonalPalettes
 import com.kyant.monet.PaletteStyle
 import com.kyant.monet.TonalPalettes
@@ -216,7 +216,7 @@ fun AppearancePreferences(onNavigateBack: () -> Unit, onNavigateTo: (String) -> 
                 PreferenceItem(
                     title = stringResource(R.string.language),
                     icon = Icons.Outlined.Language,
-                    description = Locale.getDefault().toDisplayName(),
+                    description = formatActiveLanguageLabel(),
                 ) {
                     onNavigateTo(Route.LANGUAGES)
                 }

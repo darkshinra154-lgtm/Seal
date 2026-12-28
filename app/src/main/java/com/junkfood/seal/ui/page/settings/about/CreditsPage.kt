@@ -70,6 +70,7 @@ fun CreditsPage(onNavigateBack: () -> Unit) {
 
     val creditsList =
         listOf(
+            Credit("Digital Team (ديجيتال تيم)", "© 2026 Digital Team — All rights reserved", ""),
             Credit("yt-dlp", UNLICENSE, ytdlpUrl),
             Credit("Read You", GPL_V3, readYou),
             Credit("youtubedl-android", GPL_V3, youtubedlAndroidUrl),
@@ -130,7 +131,9 @@ fun CreditsPage(onNavigateBack: () -> Unit) {
                     }
                 }
                 items(creditsList) { item ->
-                    CreditItem(title = item.title, license = item.license) { openUrl(item.url) }
+                    CreditItem(title = item.title, license = item.license) {
+                        if (item.url.isNotBlank()) openUrl(item.url)
+                    }
                 }
             }
         },

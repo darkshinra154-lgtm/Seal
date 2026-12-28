@@ -70,12 +70,11 @@ fun TroubleShootingPage(
                         modifier = Modifier,
                         text = stringResource(R.string.issue_tracker_hint),
                     )
-                    val knownIssueUrlSeal = "https://github.com/JunkFood02/Seal/issues/1399"
                     PreferenceItem(
-                        title = "Seal Issue Tracker",
-                        description = null,
+                        title = stringResource(R.string.app_name),
+                        description = stringResource(R.string.copyright_notice),
                         icon = Icons.AutoMirrored.Outlined.OpenInNew,
-                        onClick = { uriHandler.openUri(knownIssueUrlSeal) },
+                        onClick = { uriHandler.openUri("https://github.com/yt-dlp/yt-dlp/issues") },
                     )
 
                     val knownIssueUrlYtdlp = "https://github.com/yt-dlp/yt-dlp/issues/3766"

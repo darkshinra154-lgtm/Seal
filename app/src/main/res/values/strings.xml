@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Seal</string>
+    <string name="app_name">Digital Team</string>
     <string name="video_directory">Video folder</string>
     <string name="extract_audio">Save as audio</string>
     <string name="create_thumbnail">Save thumbnail</string>
@@ -133,7 +133,7 @@
     <string name="permission_issue_desc">Directories outside Download/ and Documents/ are not supported</string>
     <string name="battery_configuration">Battery configuration</string>
     <string name="battery_configuration_desc">Ignore battery optimization for this app to download in the background</string>
-    <string name="service_title">Seal is downloading…</string>
+    <string name="service_title">Digital Team is downloading…</string>
     <string name="unknown_error">Unknown error</string>
     <string name="translate">Translate</string>
     <string name="translate_desc">Help translate this app on Hosted Weblate</string>
@@ -232,7 +232,7 @@
     <string name="custom_command_enabled_hint">Some options are unavailable when using custom command</string>
     <string name="how_does_it_work">How does it work?</string>
     <string name="cookies_usage_msg">Downloading from some sites requires account authentication information. Click \"Generate new cookies\", enter the URL of the website and then log in with your account in the browser page, the app will generate it for you.</string>
-    <string name="custom_command_usage_msg">yt-dlp is a powerful command-line tool for downloading videos. Seal makes it easier to use yt-dlp by providing an intuitive GUI, presets for common commands, and other additional features.\n\nFor advanced usage of yt-dlp, Seal allows you to create, save and execute custom command templates directly, just like in a terminal.\n\nWhen using custom commands, most of the GUI options and features would be disabled.</string>
+    <string name="custom_command_usage_msg">yt-dlp is a powerful command-line tool for downloading videos. Digital Team makes it easier to use yt-dlp by providing an intuitive GUI, presets for common commands, and other additional features.\n\nFor advanced usage of yt-dlp, Digital Team allows you to create, save and execute custom command templates directly, just like in a terminal.\n\nWhen using custom commands, most of the GUI options and features would be disabled.</string>
     <string name="telegram_channel">Telegram channel</string>
     <string name="matrix_space">Matrix space</string>
     <string name="sdcard_directory">SD card folder</string>
@@ -288,7 +288,7 @@
     <string name="temporary_directory_desc">Store temporary files in the internal directory</string>
     <string name="sponsor">Sponsor</string>
     <string name="sponsor_desc">Support this app by sponsoring on GitHub</string>
-    <string name="sponsor_msg">Seal will be always free and open source for everyone. If you like it, please consider sponsoring me on GitHub!</string>
+    <string name="sponsor_msg">Digital Team is dedicated to delivering a fast, modern, and reliable media downloading experience with full multi-language support.</string>
     <string name="feedback">Feedback</string>
     <string name="sponsors">Sponsors</string>
     <string name="audio_format">Audio format</string>
@@ -299,7 +299,7 @@
     <string name="clip_video_desc">Make video clips in the format selection page</string>
     <string name="embed_thumbnail" translatable="false">Embed thumbnail</string>
     <string name="embed_thumbnail_desc" translatable="false">Embed thumbnails into videos</string>
-    <string name="auto_update_disabled_msg">Auto-update is not available for %1$s builds. If you don\'t have %1$s installed on your device, or would like to preview upcoming new features in Seal, please consider %2$s.</string>
+    <string name="auto_update_disabled_msg">Auto-update is not available for %1$s builds. If you don\'t have %1$s installed on your device, or would like to preview upcoming new features in Digital Team, please consider %2$s.</string>
     <string name="switch_to_github_builds">switching to GitHub builds</string>
     <string name="okay">Okay</string>
     <string name="got_it">Got it</string>
@@ -450,4 +450,37 @@
         <item quantity="one">%d audio</item>
         <item quantity="other">%d audios</item>
     </plurals>
+    <string name="copyright_notice">© 2026 Digital Team. All rights reserved.</string>
+    <string name="developed_by">Developed by Digital Team</string>
+    <string name="brand_tagline">Smart media downloader by Digital Team</string>
+    <string name="search_languages">Search languages or codes…</string>
+    <string name="search_settings">Search settings…</string>
+    <string name="auto_detect_language">Auto-detect (Device language)</string>
+    <string name="detected_device_language">Detected: %1$s</string>
+    <string name="follow_system_with_locale">System (%1$s)</string>
+    <string name="builtin_languages">Built-in translated languages (%1$d)</string>
+    <string name="world_languages">All world languages (%1$d)</string>
+    <string name="show_world_languages">Show all world languages</string>
+    <string name="hide_world_languages">Hide extra world languages</string>
+    <string name="full_translation_badge">Full UI</string>
+    <string name="locale_only_badge">Locale</string>
+    <string name="rtl_badge">RTL</string>
+    <string name="sync_subtitle_language">Sync subtitle language</string>
+    <string name="subtitle_language_synced">Subtitle language updated to %1$s</string>
+    <string name="no_matching_languages">No matching languages found</string>
+    <string name="no_matching_settings">No matching settings found</string>
+    <string name="language_settings_item_desc">Auto-detect device language &amp; world languages</string>
+    <string name="share_app">Share app</string>
+    <string name="share_app_desc">Share Digital Team details with others</string>
+    <string name="share_app_message">Digital Team — Fast, modern media downloader with full multi-language support (v%1$s).</string>
+    <string name="package_name_label">Package name</string>
+    <string name="clear_finished">Clear finished</string>
+    <string name="clear_canceled">Clear failed / canceled</string>
+    <string name="retry_failed">Retry failed</string>
+    <string name="sort_by_status">Sort by status</string>
+    <string name="sort_by_title">Sort by title</string>
+    <string name="queue_cleared">Cleared %1$d item(s)</string>
+    <string name="queue_retried">Retrying %1$d task(s)</string>
+    <string name="quick_paste_url">Paste link</string>
+    <string name="engine_version">yt-dlp engine: %1$s</string>
 </resources>

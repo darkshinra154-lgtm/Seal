@@ -131,10 +131,10 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
             },
             footer = {
                 Text(
-                    appName + "\n" + versionReport + "\n" + currentRoute,
+                    "$appName • v$versionReport\n${stringResource(R.string.copyright_notice)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 12.dp),
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 )
             },
         ) {
@@ -213,6 +213,7 @@ fun NavGraphBuilder.settingsGraph(
                 onNavigateToCreditsPage = { onNavigateTo(Route.CREDITS) },
                 onNavigateToUpdatePage = { onNavigateTo(Route.AUTO_UPDATE) },
                 onNavigateToDonatePage = { onNavigateTo(Route.DONATE) },
+                onNavigateToLanguagesPage = { onNavigateTo(Route.LANGUAGES) },
             )
         }
         animatedComposable(Route.DONATE) { SponsorsPage(onNavigateBack) }

@@ -212,6 +212,7 @@ class App : Application() {
                     Build.VERSION.RELEASE
                 }
             return StringBuilder()
+                .append("Digital Team (© 2026 Digital Team)\n")
                 .append("App version: $versionName ($versionCode)\n")
                 .append("Device information: Android $release (API ${Build.VERSION.SDK_INT})\n")
                 .append("Supported ABIs: ${Build.SUPPORTED_ABIS.contentToString()}\n")
@@ -219,7 +220,7 @@ class App : Application() {
                 .toString()
         }
 
-        fun isFDroidBuild(): Boolean = BuildConfig.FLAVOR == "fdroid"
+        fun isFDroidBuild(): Boolean = false
 
         fun isDebugBuild(): Boolean = BuildConfig.DEBUG
 

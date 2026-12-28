@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">ديجيتال تيم</string>
     <string name="extract_audio">حفظ كملف صوت</string>
     <string name="create_thumbnail">تنزيل الصورة المصغرة</string>
     <string name="download_settings_desc">عام، التنسيق، أمر مخصص</string>
@@ -125,7 +126,7 @@
     <string name="playlist_indicator_text">جارٍ تنزيل قائمة التشغيل (%1$d/%2$d)…</string>
     <string name="download_directory_desc">حدد مكان تخزين ملفات الفيديو والصوت</string>
     <string name="cancel">إلغاء</string>
-    <string name="service_title">Seal يقوم بالتنزيل…</string>
+    <string name="service_title">ديجيتال تيم يقوم بالتنزيل…</string>
     <string name="settings_before_download_desc">اضبط التفضيلات قبل التنزيل</string>
     <string name="error_copied">نُسِخَ تقرير الخطأ إلى الحافظة</string>
     <string name="edit_template_desc">سيضيف التطبيق مسار الإخراج وعنوان الرابط.</string>
@@ -162,7 +163,7 @@
     <string name="download_task_count">%1$d مهام التنزيل</string>
     <string name="recently_added">أضيف مؤخراً</string>
     <string name="import_from_clipboard">الاستيراد من الحافظة</string>
-    <string name="delete_multiple_items_msg">هل تريد إزالة%1$d عنصراً (عناصر) من سجل التنزيل للأبد؟</string>
+    <string name="delete_multiple_items_msg">هل تريد إزالة %1$d عنصرًا (عناصر) من سجل التنزيل للأبد؟</string>
     <string name="multiselect_item_count">%1$d ملف(ات) فيديو، %2$d ملف(ات) صوت</string>
     <string name="sponsorblock_desc">إزالة أو وضع علامات على الأقسام في مقاطع الفيديو باستخدام SponsorBlock API</string>
     <string name="sponsorblock_categories_desc">حدد فئات الـSponsorBlock المراد إزالتها او تعليمها في ملف الفيديو</string>
@@ -278,16 +279,16 @@
     <string name="temporary_directory_desc">تخزين الملفات المؤقتة في الدليل الداخلي</string>
     <string name="sponsor">الراعي</string>
     <string name="sponsor_desc">ادعم هذا التطبيق من خلال الرعاية على GitHub</string>
-    <string name="sponsor_msg">Seal سيبقى دائمًا مجانيًا ومفتوح المصدر للجميع. إذا أعجبك، يُرجى التفكير في دعمي كراعياً على GitHub!</string>
+    <string name="sponsor_msg">ديجيتال تيم يقدم لك تجربة تنزيل سريعة وعصرية وموثوقة مع دعم شامل لمختلف لغات العالم.</string>
     <string name="feedback">التعليقات</string>
-    <string name="sponsors">الرعاة</string>
+    <string name="sponsors">الداعمون</string>
     <string name="audio_format">صيغة الصوت</string>
     <string name="no_downloaded_media">لا توجد وسائط منزلة</string>
     <string name="beta_features">تجريبية</string>
     <string name="enable_experimental_feature">تفعيل الميزة التجريبية؟</string>
     <string name="clip_video_dialog_msg">سيتم تفويض التنزيلات باستخدام هذه الميزة إلى FFmpeg لتنزيل أقسام محددة من الفيديو، لا تزال هذه الميزة تجريبية ولن يكون القطع دقيقًا تمامًا، بالإضافة إلى ان هذه الميزة لا تدعم جميع التنسيقات وقد تواجه سرعات تنزيل أبطأ.</string>
     <string name="clip_video_desc">اصنع مقاطع فيديو في صفحة اختيار التنسيق</string>
-    <string name="auto_update_disabled_msg">التحديث التلقائي غير متاح لنسخة%1$s. إذا لم يكن لديك %1$s مثبت على جهازك، أو ترغب في معاينة الميزات الجديدة القادمة في Seal، يرجى التفكير في%2$s.</string>
+    <string name="auto_update_disabled_msg">التحديث التلقائي غير متاح لنسخة %1$s. إذا لم يكن لديك %1$s مثبت على جهازك، أو ترغب في معاينة الميزات الجديدة القادمة في ديجيتال تيم، يرجى التفكير في %2$s.</string>
     <string name="switch_to_github_builds">التحويل إلى إصدارات GitHub</string>
     <string name="okay">حَسَنًا</string>
     <string name="got_it">فهمت</string>
@@ -340,11 +341,11 @@
         <item quantity="many">%d عنصرًا</item>
         <item quantity="other">%d عنصر</item>
     </plurals>
-    <string name="custom_command_usage_msg">yt-dlp هي أداة سطر أوامر قوية لتنزيل مقاطع الفيديو. يجعل Seal استخدام yt-dlp أسهل من خلال توفير واجهة مستخدم بديهية، وإعدادات مسبقة للأوامر الشائعة، وميزات إضافية أخرى.
+    <string name="custom_command_usage_msg">yt-dlp هي أداة سطر أوامر قوية لتنزيل مقاطع الفيديو. يجعل ديجيتال تيم استخدام yt-dlp أسهل من خلال توفير واجهة مستخدم بديهية، وإعدادات مسبقة للأوامر الشائعة، وميزات إضافية أخرى.
 \n
-\nبالنسبة للاستخدام المتقدم لـ yt-dlp، يسمح لك Seal بإنشاء قوالب أوامر مخصصة وحفظها وتنفيذها مباشرة، تمامًا كما هو الحال في الطرفية.
+\nبالنسبة للاستخدام المتقدم لـ yt-dlp، يسمح لك ديجيتال تيم بإنشاء قوالب أوامر مخصصة وحفظها وتنفيذها مباشرة، تمامًا كما هو الحال في الطرفية.
 \n
-\nعند استخدام الأوامر المخصصة، ستتم تعطيل معظم خيارات واجهة المستخدم والميزات.</string>
+\nعند استخدام الأوامر المخصصة، سيتم تعطيل معظم خيارات واجهة المستخدم والميزات.</string>
     <string name="clear_download_archive">هل تريد مسح أرشيف التحميل؟</string>
     <string name="clear_download_archive_desc">هل تريد إزالة %1$s من ملف الأرشيف نهائياً؟</string>
     <string name="embed_metadata">إدماج البيانات الوصفية</string>
@@ -451,4 +452,37 @@
     <string name="issue_tracker">متتبع المشكلة</string>
     <string name="issue_tracker_hint">هل واجهت خطًأ؟ قبل الإبلاغ عن مشكلة جديدة، يرجى البحث في أداة تتبع المشاكل لدينا. لقد عولجت العديد من المشاكل الشائعة وتوثيقها بالفعل هناك.</string>
     <string name="media_info">معلومات الوسائط</string>
+    <string name="copyright_notice">© 2026 ديجيتال تيم. جميع الحقوق محفوظة.</string>
+    <string name="developed_by">تطوير ديجيتال تيم</string>
+    <string name="brand_tagline">منصة تنزيل وسائط ذكية من ديجيتال تيم</string>
+    <string name="search_languages">ابحث عن لغة أو رمزها…</string>
+    <string name="search_settings">ابحث في الإعدادات…</string>
+    <string name="auto_detect_language">تلقائي (لغة الجهاز)</string>
+    <string name="detected_device_language">اللغة المكتشفة: %1$s</string>
+    <string name="follow_system_with_locale">النظام (%1$s)</string>
+    <string name="builtin_languages">اللغات المترجمة بالكامل (%1$d)</string>
+    <string name="world_languages">جميع لغات العالم (%1$d)</string>
+    <string name="show_world_languages">عرض جميع لغات العالم</string>
+    <string name="hide_world_languages">إخفاء اللغات الإضافية</string>
+    <string name="full_translation_badge">ترجمة كاملة</string>
+    <string name="locale_only_badge">إقليمية</string>
+    <string name="rtl_badge">يمين←يسار</string>
+    <string name="sync_subtitle_language">مزامنة لغة الترجمة</string>
+    <string name="subtitle_language_synced">تم تحديث لغة الترجمة إلى %1$s</string>
+    <string name="no_matching_languages">لا توجد لغات مطابقة</string>
+    <string name="no_matching_settings">لا توجد إعدادات مطابقة</string>
+    <string name="language_settings_item_desc">كشف لغة الجهاز تلقائيًا ودعم لغات العالم</string>
+    <string name="share_app">مشاركة التطبيق</string>
+    <string name="share_app_desc">مشاركة معلومات تطبيق ديجيتال تيم</string>
+    <string name="share_app_message">ديجيتال تيم — تطبيق ذكي وعصري لتنزيل الوسائط بدعم شامل للغات العالم (الإصدار %1$s).</string>
+    <string name="package_name_label">اسم الحزمة</string>
+    <string name="clear_finished">مسح المكتملة</string>
+    <string name="clear_canceled">مسح الفاشلة / الملغاة</string>
+    <string name="retry_failed">إعادة محاولة الفاشلة</string>
+    <string name="sort_by_status">ترتيب حسب الحالة</string>
+    <string name="sort_by_title">ترتيب حسب العنوان</string>
+    <string name="queue_cleared">تم مسح %1$d عنصر</string>
+    <string name="queue_retried">جارٍ إعادة محاولة %1$d مهمة</string>
+    <string name="quick_paste_url">لصق رابط</string>
+    <string name="engine_version">محرك yt-dlp: %1$s</string>
 </resources>

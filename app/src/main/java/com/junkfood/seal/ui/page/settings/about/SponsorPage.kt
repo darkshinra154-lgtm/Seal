@@ -234,15 +234,21 @@ fun SponsorsPage(onNavigateBack: () -> Unit) {
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                                 verticalAlignment = Alignment.Bottom,
                             ) {
-                                AsyncImageImpl(
-                                    model = gitHubAvatar("JunkFood02"),
-                                    contentDescription = null,
-                                    modifier =
-                                        Modifier.size(48.dp)
-                                            .aspectRatio(1f, true)
-                                            .clip(CircleShape),
-                                    contentScale = ContentScale.Crop,
-                                )
+                                Surface(
+                                    modifier = Modifier.size(48.dp).aspectRatio(1f, true),
+                                    shape = CircleShape,
+                                    color = MaterialTheme.colorScheme.primary,
+                                ) {
+                                    androidx.compose.foundation.layout.Box(
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = "DT",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onPrimary,
+                                        )
+                                    }
+                                }
                                 Column {
                                     Conversation(
                                         modifier = Modifier.padding(bottom = 12.dp),
@@ -250,26 +256,9 @@ fun SponsorsPage(onNavigateBack: () -> Unit) {
                                     )
                                     Conversation(
                                         modifier = Modifier,
-                                        text = stringResource(R.string.sponsor_msg2),
+                                        text = stringResource(R.string.copyright_notice),
                                     )
                                 }
-                            }
-
-                            Button(
-                                onClick = {
-                                    uriHandler.openUri("https://github.com/sponsors/JunkFood02")
-                                },
-                                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                                modifier = Modifier.align(Alignment.End),
-                            ) {
-                                Icon(
-                                    modifier =
-                                        Modifier.padding(end = 8.dp).size(ButtonDefaults.IconSize),
-                                    imageVector = Icons.Outlined.VolunteerActivism,
-                                    contentDescription = null,
-                                )
-
-                                Text(text = stringResource(id = R.string.sponsor))
                             }
                         }
                     }
